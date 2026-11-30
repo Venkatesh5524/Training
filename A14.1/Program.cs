@@ -15,7 +15,7 @@ class Program {
       var anagrams = words.GroupBy (a => string.Concat (a.Order ()))
                           .Select (a => (Count: a.Count (), Words: a)).Where (a => a.Count > 1)
                           .OrderByDescending (a => a.Count);
-      foreach (var (Count, Words) in anagrams) Console.WriteLine ($"{Count} {string.Join (" ", Words)}");
+      foreach (var (count, anagram) in anagrams) Console.WriteLine ($"{count} {string.Join (" ", anagram)}");
    }
    #endregion
 }
