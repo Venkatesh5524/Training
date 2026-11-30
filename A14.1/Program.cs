@@ -12,7 +12,7 @@ class Program {
    /// <summary>Groups anagrams and displays them in descending order of group size</summary>
    static void Main () {
       var words = File.ReadLines ("words.txt");
-      var anagrams = words.GroupBy (a => new string ([.. a.Order ()]))
+      var anagrams = words.GroupBy (a => string.Concat (a.Order ()))
                           .Select (a => (Count: a.Count (), Words: a)).Where (a => a.Count > 1)
                           .OrderByDescending (a => a.Count);
       foreach (var (Count, Words) in anagrams) Console.WriteLine ($"{Count} {string.Join (" ", Words)}");
