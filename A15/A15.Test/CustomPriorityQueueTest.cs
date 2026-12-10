@@ -11,80 +11,57 @@ using PriorityQueue;
 #region class CustomPriorityQueueTest -------------------------------------------------------------
 [TestClass]
 public sealed class CustomPriorityQueueTest {
+   #region Constructor ----------------------------------------------
+   public CustomPriorityQueueTest () => queue = new ();
+   #endregion
+
    #region Tests ----------------------------------------------------
    [TestMethod]
    public void TestEmptyDequeue () {
-      CustomPriorityQueue<int> priorityQueue = new ();
-      Assert.ThrowsExactly<InvalidOperationException> (() => priorityQueue.Dequeue ());
+      queue.Clear ();
+      Assert.ThrowsExactly<InvalidOperationException> (() => queue.Dequeue ());
+      Assert.IsTrue (queue.IsEmpty);
+      queue.Enqueue (45);
+      Assert.IsFalse (queue.IsEmpty);
+      queue.Dequeue ();
+      Assert.IsTrue (queue.IsEmpty);
    }
 
    [TestMethod]
-   public void TestIsEmpty () {
-      CustomPriorityQueue<int> priorityQueue = new ();
-      Assert.IsTrue (priorityQueue.IsEmpty);
-      priorityQueue.Enqueue (45);
-      Assert.IsFalse (priorityQueue.IsEmpty);
-      priorityQueue.Dequeue ();
-      Assert.IsTrue (priorityQueue.IsEmpty);
-   }
-
-   [TestMethod]
-   public void TestCount () {
-      List<int> nums = [56, 23, 81, 14, 37, 68, 92, 5, 19, 31];
-      CustomPriorityQueue<int> priorityQueue = new ();
-      foreach (int num in nums) priorityQueue.Enqueue (num);
-      int pos = 0;
-      int count = nums.Count;
-      while (!priorityQueue.IsEmpty) {
-         Assert.AreEqual (count--, priorityQueue.Count);
-         priorityQueue.Dequeue ();
-         pos++;
-      }
-   }
-
-   [TestMethod]
-   public void TestEnqueueDequeue1 () {
-      List<int> nums = [42, 17, 65, 8, 29, 53, 74, 3, 12];
-      CustomPriorityQueue<int> priorityQueue = new ();
-      foreach (int num in nums) priorityQueue.Enqueue (num);
+   public void TestEnqueueDequeue () {
+      queue.Clear ();
+      List<int> nums = [85, 42, 96, 27, 42, 18, 74, 9, 51, 33];
+      foreach (int num in nums) queue.Enqueue (num);
       nums.Sort ();
-      int pos = 0;
-      while (!priorityQueue.IsEmpty) {
-         Assert.AreEqual (nums[pos], priorityQueue.Dequeue ());
-         pos++;
-      }
-   }
-
-   [TestMethod]
-   public void TestEnqueueDequeue2 () {
-      List<int> nums = [1, 5, 2, 1, 0, 9, 7, 6, 8, 4];
-      CustomPriorityQueue<int> priorityQueue = new ();
-      foreach (int num in nums) priorityQueue.Enqueue (num);
-      nums.Sort ();
-      int pos = 0;
-      while (!priorityQueue.IsEmpty) {
-         Assert.AreEqual (nums[pos], priorityQueue.Dequeue ());
+      int pos = 0, count = nums.Count;
+      while (!queue.IsEmpty) {
+         Assert.AreEqual (count--, queue.Count);
+         Assert.AreEqual (nums[pos], queue.Dequeue ());
          pos++;
       }
    }
 
    [TestMethod]
    public void TestRandom () {
-      CustomPriorityQueue<int> priorityQueue = new ();
+      queue.Clear ();
       Random random = new ();
       List<int> nums = [];
       for (int i = 0; i < 10; i++) {
          int rNum = random.Next (100);
-         priorityQueue.Enqueue (rNum);
+         queue.Enqueue (rNum);
          nums.Add (rNum);
       }
       nums.Sort ();
       int pos = 0;
-      while (!priorityQueue.IsEmpty) {
-         Assert.AreEqual (nums[pos], priorityQueue.Dequeue ());
+      while (!queue.IsEmpty) {
+         Assert.AreEqual (nums[pos], queue.Dequeue ());
          pos++;
       }
    }
+   #endregion
+
+   #region Private data ---------------------------------------------
+   CustomPriorityQueue<int> queue;
    #endregion
 }
 #endregion
