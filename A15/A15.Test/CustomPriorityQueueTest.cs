@@ -31,13 +31,12 @@ public sealed class CustomPriorityQueueTest {
    public void TestEnqueueDequeue () {
       queue.Clear ();
       List<int> nums = [85, 42, 96, 27, 42, 18, 74, 9, 51, 33];
-      foreach (int num in nums) queue.Enqueue (num);
+      nums.ForEach (queue.Enqueue);
       nums.Sort ();
-      int pos = 0, count = nums.Count;
+      int idx = 0, count = nums.Count;
       while (!queue.IsEmpty) {
          Assert.AreEqual (count--, queue.Count);
-         Assert.AreEqual (nums[pos], queue.Dequeue ());
-         pos++;
+         Assert.AreEqual (nums[idx++], queue.Dequeue ());
       }
    }
 
@@ -46,17 +45,14 @@ public sealed class CustomPriorityQueueTest {
       queue.Clear ();
       Random random = new ();
       List<int> nums = [];
-      for (int i = 0; i < 10; i++) {
-         int rNum = random.Next (100);
-         queue.Enqueue (rNum);
-         nums.Add (rNum);
+      for (int i = 0, n = 0; i < 10; i++) {
+         n = random.Next (100);
+         queue.Enqueue (n);
+         nums.Add (n);
       }
       nums.Sort ();
-      int pos = 0;
-      while (!queue.IsEmpty) {
-         Assert.AreEqual (nums[pos], queue.Dequeue ());
-         pos++;
-      }
+      int idx = 0;
+      while (!queue.IsEmpty) Assert.AreEqual (nums[idx++], queue.Dequeue ());
    }
    #endregion
 
