@@ -20,12 +20,12 @@ class Program {
                          @"C:\DIR\ARCHIVE.TAR.GZ", @"C:\WORK23\R.TXT"];
       Console.WriteLine ($" {"Input", -30}| {"Drive", -5}| {"Directory", -15}| {"FileName", -10}" +
                          $"| {"Extension", -10}| {"Status", -10}");
-      Console.WriteLine (new string ('-',100));
+      Console.WriteLine (new string ('-', 100));
       foreach (string input in inputs) {
          var (drive, dir, fileName, ext, isPassed) = FileParse (input);
-         Console.Write ($" {input, -30}| {drive, -5}| {dir, -15}| {fileName, -10}| {ext, -10}| ");
+         Console.Write ($" {input, 30}| {drive, -5}| {dir, -15}| {fileName, 10}| {ext, -10}| ");
          Console.ForegroundColor = isPassed ? ConsoleColor.Green : ConsoleColor.Red;
-         Console.WriteLine ($"{(isPassed ? "VALID" : "INVALID"), -10}");
+         Console.WriteLine ($"{(isPassed ? "VALID" : "INVALID"),-10}");
          Console.ResetColor ();
       }
    }
@@ -33,31 +33,30 @@ class Program {
 
    #region Implementation -------------------------------------------
    //Parses a file path into drive, directory, file name, extension and returns its parsing status
-   static (string, string, string, string, bool) FileParse (string input) {
-      input = input.Trim ().ToUpper() + "~";
+   static (string Drive, string Directory, string Filename, string Extension, bool Isvalid) FileParse (string input) {
+      input = input.Trim ().ToUpper () + "~";
       EState s = A;
-      Action none = () => { };
-      Action todo;
+      Action none = () => { }, todo;
       string dL = "";
-      StringBuilder dir = new (), file = new(), ext = new();
+      StringBuilder dir = new (), file = new (), ext = new ();
       foreach (char c in input) {
          (s, todo) = (s, c) switch {
-            (A, >= 'A' and <= 'Z') => (B, () => dL = c.ToString()),
+            (A, >= 'A' and <= 'Z') => (B, () => dL = c.ToString ()),
             (B, ':') => (C, none),
             (C, '\\') => (D, none),
-            (D or E, >= 'A' and <= 'Z') => (E, () => file.Append(c)),
+            (D or E, >= 'A' and <= 'Z') => (E, () => file.Append (c)),
             (E, '\\') => (F, () => { dir.Append (file); file.Clear (); }),
             (F or G, >= 'A' and <= 'Z') => (G, () => file.Append (c)),
             (G, '\\') => (F, () => { dir.Append ('/').Append (file); file.Clear (); }),
             (G, '.') => (H, none),
-            (H or I, >= 'A' and <= 'Z') => (I, () => ext.Append(c)),
+            (H or I, >= 'A' and <= 'Z') => (I, () => ext.Append (c)),
             (I, '~') => (J, none),
             _ => (Z, none),
          };
          todo ();
       }
       bool isPass = s == J;
-      if (isPass) return (dL, dir.ToString(), file.ToString(), ext.ToString(), isPass);
+      if (isPass) return (dL, dir.ToString (), file.ToString (), ext.ToString (), isPass);
       return ("-", "-", "-", "-", isPass);
    }
    #endregion
@@ -78,5 +77,5 @@ enum EState {
    I,    // File extension
    J,    // Success state
    Z     // Error state
-};
+}
 #endregion
