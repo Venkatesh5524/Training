@@ -33,7 +33,7 @@ class Program {
 
    #region Implementation -------------------------------------------
    //Parses a file path into drive, directory, file name, extension and returns its parsing status
-   static (string Drive, string Directory, string Filename, string Extension, bool Isvalid) FileParse (string input) {
+   static (string Drive, string Directory, string Filename, string Extension, bool IsValid) FileParse (string input) {
       input = input.Trim ().ToUpper () + "~";
       EState s = A;
       Action none = () => { }, todo;
