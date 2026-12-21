@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/A14.2/">
+    <Project Path="A14.2/A14.2.Test/A14.2.Test.csproj" />
+    <Project Path="A14.2/A14.2/A14.2.csproj" />
+  </Folder>
   <Folder Name="/A15/">
     <Project Path="A15/A15.Test/A15.Test.csproj" />
     <Project Path="A15/A15/A15.csproj" />
