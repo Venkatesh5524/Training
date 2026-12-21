@@ -35,7 +35,6 @@ public class WordleGame {
    #endregion
 
    #region Methods --------------------------------------------------
-   [ExcludeFromCodeCoverage]
    /// <summary>Public interface routine to run the game</summary>
    public void Run () {
       mWindowWidth = WindowWidth;
@@ -70,7 +69,6 @@ public class WordleGame {
    #endregion
 
    #region Implementation -------------------------------------------
-   [ExcludeFromCodeCoverage]
    // Set up suitable colors and clear the screen
    void ClearScreen () {
       BackgroundColor = Black;
@@ -229,7 +227,6 @@ public class WordleGame {
 #endregion
 
 #region class Program -----------------------------------------------------------------------------
-[ExcludeFromCodeCoverage]
 /// <summary>Initializes the game and executes normal gameplay</summary>
 class Program {
    #region Methods --------------------------------------------------
